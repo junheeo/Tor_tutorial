@@ -1,0 +1,33 @@
+The OS for this tutorial is Ubuntu 24.04 LTS Noble. 
+
+"Tor" described here is different from "Tor Browser" or "Tor Expert Bundle". "Tor" is under the category "Tor Source". 
+  
+To download Tor, and Tor only, at https://www.torproject.org/ click "Download Tor Browser" which would take you to https://www.torproject.org/download/ . 
+Because we don't want the Tor Browser but just Tor, click "Download Tor" which would lead to https://www.torproject.org/download/tor/ . 
+There, click Download for what is under "Tor Source" category, not the "Tor Expert Bundle" category. 
+
+In your computer, go to the Downloads directory where the Tor zip file you downloaded is located in with the command `cd ~/Downloads`. 
+Delete all previous tor zip files in the Downloads directory if you have one. 
+Run the command `tar -xf tor-*.tar.gz` or you could replace the kleene star(*) with the version number(e.g. 0.4.8.12) to exactly unzip the tor zip file you have just downloaded. 
+
+You need to install some other tor's dependency packages to make tor work. 
+In order to be able to download all the required packages, you have to change settings for apt package manager so that it could download all the required packages. 
+You do so by clicking the Ubuntu button in your Ubuntu operating system, and open "Software & Updates" app. 
+Within the app, check all the boxes for "main", "universe", "restricted", "multivers", and "source code". 
+
+If problems with downloading packages with apk persists, refer to https://askubuntu.com/questions/378558/unable-to-locate-package-while-trying-to-install-packages-with-apt which might help.
+
+These are the commands to download dependent packages for Tor:  
+`sudo apt install libevent-dev`  
+`sudo apt install libssl-dev`  
+`sudo apt install zlib1g-dev`  
+`sudo apt install gawk`  
+`sudo apt install libfuse2t64` <- we need this because we need FUSE2 but Ubuntu 24.04 LTS ships with FUSE3  
+
+If you happen to need to verify the exact name of the packages you want to install and figure out which section(apt server) you can download from, go check at https://packages.ubuntu.com/ . 
+You can check the distribution name for your Ubuntu OS with the command `lsb_release -sc`. 
+
+After you have installed all the dependency packages, you can configure and build(install) Tor. 
+When you previously unzipped the tor zip file with tar -xf tor-*.tar.gz command, a new directory named tor-* should have been made. 
+Go into that directory `cd ./tor-*`.
+Run the command `./configure && make` if you want to install tor within this tor-* folder.
